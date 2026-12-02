@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {project, bayes, convolve, quadraticDescent} from '../src/foundations.js';
+import {project, bayes, convolve, quadraticDescent, complexOperation, unitPhasor} from '../src/foundations.js';
 
 test('projection agrees with an exact 3-4-5 fixture and orthogonality', () => {
   const r = project([5, 0], [3, 4]);
@@ -41,4 +41,37 @@ test('models reject nonfinite and malformed inputs', () => {
     assert.throws(() => quadraticDescent(x, 1, 1), TypeError);
   }
   assert.throws(() => convolve([], [1]), TypeError);
+});
+
+test('rectangular arithmetic agrees with integer expansion and conjugate division', () => {
+  const z = [2, 3];
+  const w = [1, -2];
+  assert.deepEqual(complexOperation('add', z, w), [3, 1]);
+  assert.deepEqual(complexOperation('subtract', z, w), [1, 5]);
+  assert.deepEqual(complexOperation('multiply', z, w), [8, -1]);
+  assert.deepEqual(complexOperation('divide', z, w), [-0.8, 1.4]);
+  assert.deepEqual(complexOperation('multiply', [0, 1], [0, 1]), [-1, 0]);
+  assert.deepEqual(complexOperation('divide', [1e200, 1e200], [1e200, 1e200]), [1, 0]);
+  assert.deepEqual(complexOperation('divide', [1e-200, 1e-200], [1e-200, 1e-200]), [1, 0]);
+  assert.throws(() => complexOperation('divide', z, [0, 0]), RangeError);
+  assert.throws(() => complexOperation('multiply', z, [1]), RangeError);
+  assert.throws(() => complexOperation('add', z, [Infinity, 0]), TypeError);
+  assert.throws(() => complexOperation('power', z, w), RangeError);
+});
+
+test('Euler coordinates match cardinal directions and the negative diagonal', () => {
+  const fixtures = [
+    [0, [1, 0]],
+    [Math.PI / 2, [0, 1]],
+    [Math.PI, [-1, 0]],
+    [-Math.PI / 4, [Math.SQRT1_2, -Math.SQRT1_2]],
+    [2 * Math.PI, [1, 0]],
+  ];
+  for (const [angle, expected] of fixtures) {
+    const actual = unitPhasor(angle);
+    actual.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 1e-14));
+    assert.ok(Math.abs(Math.hypot(...actual) - 1) < 1e-14);
+  }
+  assert.throws(() => unitPhasor('90'), TypeError);
+  assert.throws(() => unitPhasor(Infinity), TypeError);
 });
