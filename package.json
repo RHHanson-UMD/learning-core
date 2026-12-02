@@ -6,5 +6,5 @@
   "description": "Reusable tested mathematical engines for interactive course visualizations.",
   "scripts": {"test": "node --test"},
   "engines": {"node": ">=20"},
-  "exports": {"./subset-sum": "./src/subset-sum.js", "./graph": "./src/graph.js"}
+  "exports": {"./subset-sum": "./src/subset-sum.js", "./graph": "./src/graph.js", "./foundations": "./src/foundations.js"}
 }

@@ -6,6 +6,11 @@ Current modules:
 
 - `src/subset-sum.js`: fixed 3-CNF-SAT to SUBSET-SUM teaching reduction.
 - `src/graph.js`: clique verification on undirected graphs.
+- `src/foundations.js`: real-vector projection, two-event Bayes update, finite convolution, and a scalar quadratic-descent trajectory. Added for the main website's `/math/` demonstrations; no DOM or course dependencies.
+
+Foundation APIs: `project(u,v)` returns `{coefficient, projection, residual}` for finite equal-length nonempty real vectors with nonzero direction; `bayes(prior,likelihood,falsePositive)` returns `{joint,evidence,posterior}` for probabilities in [0,1] and positive evidence; `convolve(x,h)` returns the full zero-indexed finite convolution; `quadraticDescent(initial,rate,steps)` returns the initial value plus 0–100 updates for f(x)=x²/2 and nonnegative rate. Invalid types/nonfinite arithmetic throw `TypeError`; invalid domains throw `RangeError`. These use floating-point arithmetic, not arbitrary precision. Each is checked against independently derived fixtures, including false and boundary cases.
+
+Existing graph and subset-sum exports and semantics are unchanged. New consumers should pin the exact reviewed source commit and await a named release under the versioning policy; no stable release is claimed by this addition.
 
 ## Validate
 
