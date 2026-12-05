@@ -4,7 +4,7 @@ Releases are annotated git tags on reviewed `main` commits. This is not an npm p
 
 ## v0.1.0: first release (2026-12-05)
 
-Tag commit: recorded here and on issue #1 once the owner has confirmed and the tag has been created.
+Tag: annotated `v0.1.0` on commit `487cc9095ceece431954af8230de4675aa7ea5eb` (the merge of #15), created 2026-12-05.
 
 ### Modules and API
 - `@rhhanson-umd/learning-core/graph` (`src/graph.js`):
