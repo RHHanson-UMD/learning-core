@@ -20,7 +20,7 @@ underflow for extreme inputs. `unitPhasor(angle)` returns the rectangular
 coordinates of `exp(i angle)` for a finite angle in radians. Very large angles
 can lose phase resolution and cardinal coordinates can retain small roundoff.
 
-Existing graph and subset-sum exports and semantics are unchanged. New consumers should pin the exact reviewed source commit and await a named release under the versioning policy; no stable release is claimed by this addition.
+The first release, `v0.1.0`, covers `graph`, `subset-sum` and `foundations`; see [CHANGELOG.md](CHANGELOG.md) for the API and the tag's commit SHA. Consumers pin the tag **and** its full commit SHA, as described in [docs/VERSIONING.md](docs/VERSIONING.md).
 
 ## Validate
 
